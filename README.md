@@ -23,8 +23,18 @@ cd [project directory]
 To run the scheduler:
 1. Compile the program:
 make scheduler
-2. Execute the scheduler:
-./scheduler
+2. Execute the scheduler, which reads `definition.txt` unless another file is given:
+./scheduler [definition file]
+3. Run the tests:
+make test
+
+Each line of the definition file has the form `P1 3 100 GOLD`: process, priority, arrival time and type (`SILVER`, `GOLD` or `PLATINUM`). There are examples in `tests/`.
+
+## Source layout
+- `src/process`: processes, their instructions and type upgrades
+- `src/ready_queue`: ready queue, process selection and preemption check
+- `src/scheduler`: scheduling loop
+- `src/main.c`: input and output
 
 ## Processes and Instructions
 - Processes are constant.
