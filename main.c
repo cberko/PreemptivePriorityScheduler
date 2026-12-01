@@ -158,10 +158,10 @@ void addReadyProcess(Process *p, Process *ReadyQueue[]) {
 Process removeFromReadyQueue(Process p, Process *ReadyQueue[]) {
   //removes the process from the ready queue
   Process *dummy;
-  for(int i = 0; i <ReadyQueue; i++) {
+  for(int i = 0; i < numReadyProcesses; i++) {
     if(strcmp(ReadyQueue[i]->processID, p.processID) == 0) {
       dummy = ReadyQueue[i];
-      for(int j = i; j < numReadyProcesses; j++) {
+      for(int j = i; j < numReadyProcesses - 1; j++) {
         ReadyQueue[j] = ReadyQueue[j+1];
       }
       numReadyProcesses--;
